@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Drvyn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Logo/Brand -->
+            <div class="sidebar-header">
+                <h1 class="logo">Drvyn</h1>
+                <p class="logo-subtitle">AI Productivity</p>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <div class="nav-items">
+                    <a href="index.html" class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="chat.html" class="nav-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Chat</span>
+                    </a>
+                    <a href="calendar.html" class="nav-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Calendar</span>
+                    </a>
+                    <a href="analytics.html" class="nav-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="settings.html" class="nav-item active">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Profile section -->
+            <div class="sidebar-profile">
+                <div class="profile-button">
+                    <div class="avatar">
+                        <span>D</span>
+                    </div>
+                    <div class="profile-info">
+                        <p class="profile-name">demo</p>
+                        <p class="profile-email">user@example.com</p>
+                    </div>
+                </div>
+                <div class="sign-out">
+                    <a href="#" class="sign-out-link">
+                        <span>Sign Out</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="settings-container">
+                <!-- Settings Header -->
+                <div class="settings-header">
+                    <h1>Settings</h1>
+                    <p class="last-saved">Last saved: 2 min ago</p>
+                </div>
+
+                <!-- Settings Tabs -->
+                <div class="settings-tabs">
+                    <button class="settings-tab" data-tab="protection">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Protection</span>
+                    </button>
+                    <button class="settings-tab" data-tab="sites">
+                        <i class="fas fa-globe"></i>
+                        <span>Sites</span>
+                    </button>
+                    <button class="settings-tab active" data-tab="schedule">
+                        <i class="fas fa-clock"></i>
+                        <span>Schedule</span>
+                    </button>
+                    <button class="settings-tab" data-tab="general">
+                        <i class="fas fa-user"></i>
+                        <span>General</span>
+                    </button>
+                </div>
+
+                <!-- Settings Content -->
+                <div class="settings-content">
+                    <!-- Protection Tab Content -->
+                    <div class="tab-content" id="protection-content">
+                        <div class="settings-section">
+                            <div class="section-header">
+                                <i class="fas fa-shield-alt"></i>
+                                <h2>Productivity Protection Level</h2>
+                            </div>
+                            <div class="protection-level">
+                                <div class="level-info">
+                                    <h3>Balanced</h3>
+                                    <p>Moderate blocking with breaks</p>
+                                </div>
+                                <div class="slider-container">
+                                    <div class="slider-labels">
+                                        <span>Off</span>
+                                        <span>Gentle</span>
+                                        <span>Balanced</span>
+                                        <span>Focused</span>
+                                        <span>Aggressive</span>
+                                    </div>
+                                    <div class="slider">
+                                        <div class="slider-track">
+                                            <div class="slider-fill"></div>
+                                            <div class="slider-thumb"></div>
+                                        </div>
+                                        <span class="slider-value">50%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Focus Mode</h3>
+                                    <p>Block all distractions during active work sessions</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Break Reminders</h3>
+                                    <p>Get notified to take regular breaks</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sites Tab Content -->
+                    <div class="tab-content" id="sites-content">
+                        <div class="settings-section">
+                            <div class="section-header">
+                                <i class="fas fa-globe"></i>
+                                <h2>Distracting Sites</h2>
+                            </div>
+                            
+                            <div class="site-category">
+                                <h3>SOCIAL MEDIA</h3>
+                                <div class="site-list">
+                                    <div class="site-item">
+                                        <div class="site-info">
+                                            <div class="site-icon">F</div>
+                                            <div class="site-details">
+                                                <span class="site-name">Facebook</span>
+                                                <span class="site-domain">facebook.com</span>
+                                            </div>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="site-item">
+                                        <div class="site-info">
+                                            <div class="site-icon">I</div>
+                                            <div class="site-details">
+                                                <span class="site-name">Instagram</span>
+                                                <span class="site-domain">instagram.com</span>
+                                            </div>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="site-item">
+                                        <div class="site-info">
+                                            <div class="site-icon">T</div>
+                                            <div class="site-details">
+                                                <span class="site-name">Twitter/X</span>
+                                                <span class="site-domain">twitter.com</span>
+                                            </div>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="site-item">
+                                        <div class="site-info">
+                                            <div class="site-details">
+                                                <span class="site-name">Reddit</span>
+                                                <span class="site-domain">reddit.com</span>
+                                            </div>
+                                            <span class="time-limit">15min/day</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="site-category">
+                                <h3>ENTERTAINMENT</h3>
+                                <div class="site-list">
+                                    <div class="site-item">
+                                        <div class="site-info">
+                                            <div class="site-details">
+                                                <span class="site-name">YouTube</span>
+                                                <span class="site-domain">youtube.com</span>
+                                            </div>
+                                            <span class="time-limit">30min/day</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="site-item">
+                                        <div class="site-info">
+                                            <div class="site-details">
+                                                <span class="site-name">TikTok</span>
+                                                <span class="site-domain">tiktok.com</span>
+                                            </div>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="site-item">
+                                        <div class="site-info">
+                                            <div class="site-details">
+                                                <span class="site-name">Netflix</span>
+                                                <span class="site-domain">netflix.com</span>
+                                            </div>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Tab Content -->
+                    <div class="tab-content active" id="schedule-content">
+                        <div class="settings-section">
+                            <div class="section-header">
+                                <i class="fas fa-clock"></i>
+                                <h2>Quiet Hours</h2>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Enable Quiet Hours</h3>
+                                    <p>Automatically enable focus mode during set hours</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="time-settings">
+                                <div class="time-input-group">
+                                    <label>Start Time</label>
+                                    <div class="time-input">
+                                        <span>09:00</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="time-input-group">
+                                    <label>End Time</label>
+                                    <div class="time-input">
+                                        <span>17:00</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="setting-description">Focus mode will be automatically enabled from 09:00 to 17:00</p>
+                        </div>
+
+                        <div class="settings-section">
+                            <div class="section-header">
+                                <i class="fas fa-bell"></i>
+                                <h2>Break Schedule</h2>
+                            </div>
+                            <div class="time-settings">
+                                <div class="time-input-group">
+                                    <label>Break Frequency</label>
+                                    <div class="time-input">
+                                        <span>Every 25 minutes (Pomodoro)</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="time-input-group">
+                                    <label>Break Duration</label>
+                                    <div class="time-input">
+                                        <span>5 minutes</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- General Tab Content -->
+                    <div class="tab-content" id="general-content">
+                        <div class="settings-section">
+                            <h2>Account & Preferences</h2>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Theme</h3>
+                                </div>
+                                <div class="dropdown-input">
+                                    <span>System</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Language</h3>
+                                </div>
+                                <div class="dropdown-input">
+                                    <span>English</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2>Data & Privacy</h2>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Analytics & Usage Data</h3>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Crash Reports</h3>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2>Support & About</h2>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Help Center</h3>
+                                </div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Contact Support</h3>
+                                </div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="version-info">
+                                <p>Drvyn v2.1.0</p>
+                                <p>&copy; 2024 Drvyn. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Save Changes Button -->
+                <div class="save-changes">
+                    <button class="save-btn">Save Changes</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html> 

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - Drvyn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Logo/Brand -->
+            <div class="sidebar-header">
+                <h1 class="logo">Drvyn</h1>
+                <p class="logo-subtitle">AI Productivity</p>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <div class="nav-items">
+                    <a href="index.html" class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="chat.html" class="nav-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Chat</span>
+                    </a>
+                    <a href="calendar.html" class="nav-item active">
+                        <i class="fas fa-calendar"></i>
+                        <span>Calendar</span>
+                    </a>
+                    <a href="analytics.html" class="nav-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Profile section -->
+            <div class="sidebar-profile">
+                <div class="profile-button">
+                    <div class="avatar">
+                        <span>D</span>
+                    </div>
+                    <div class="profile-info">
+                        <p class="profile-name">demo</p>
+                        <p class="profile-email">user@example.com</p>
+                    </div>
+                </div>
+                <div class="sign-out">
+                    <a href="#" class="sign-out-link">
+                        <span>Sign Out</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="calendar-container">
+                <!-- Header -->
+                <header class="calendar-header">
+                    <div class="calendar-nav">
+                        <button class="nav-btn" id="prevBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        
+                        <h1 class="calendar-title" id="calendarTitle">Monday, January 15, 2024</h1>
+                        
+                        <button class="nav-btn" id="nextBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="calendar-controls">
+                        <!-- View Mode Selector -->
+                        <div class="view-selector">
+                            <button class="view-btn active" data-view="day">Day</button>
+                            <button class="view-btn" data-view="week">Week</button>
+                            <button class="view-btn" data-view="month">Month</button>
+                        </div>
+                        <button class="today-btn" id="todayBtn">Today</button>
+                        <button class="menu-btn">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Calendar Content -->
+                <div class="calendar-content">
+                    <div class="calendar-view" id="calendarView">
+                        <!-- Day View -->
+                        <div class="day-view active" id="dayView">
+                            <div class="time-grid">
+                                <!-- Time Labels -->
+                                <div class="time-labels">
+                                    <div class="time-label">08:00</div>
+                                    <div class="time-label">09:00</div>
+                                    <div class="time-label">10:00</div>
+                                    <div class="time-label">11:00</div>
+                                    <div class="time-label">12:00</div>
+                                    <div class="time-label">13:00</div>
+                                    <div class="time-label">14:00</div>
+                                    <div class="time-label">15:00</div>
+                                    <div class="time-label">16:00</div>
+                                    <div class="time-label">17:00</div>
+                                    <div class="time-label">18:00</div>
+                                    <div class="time-label">19:00</div>
+                                </div>
+
+                                <!-- Time Blocks -->
+                                <div class="time-blocks" id="timeBlocks">
+                                    <!-- Time blocks will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Week View -->
+                        <div class="week-view" id="weekView">
+                            <div class="week-grid">
+                                <div class="week-header">
+                                    <div class="time-col"></div>
+                                    <div class="day-col">Sun</div>
+                                    <div class="day-col">Mon</div>
+                                    <div class="day-col">Tue</div>
+                                    <div class="day-col">Wed</div>
+                                    <div class="day-col">Thu</div>
+                                    <div class="day-col">Fri</div>
+                                    <div class="day-col">Sat</div>
+                                </div>
+                                <div class="week-content" id="weekContent">
+                                    <!-- Week content will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Month View -->
+                        <div class="month-view" id="monthView">
+                            <div class="month-grid">
+                                <div class="month-header">
+                                    <div class="day-header">Sun</div>
+                                    <div class="day-header">Mon</div>
+                                    <div class="day-header">Tue</div>
+                                    <div class="day-header">Wed</div>
+                                    <div class="day-header">Thu</div>
+                                    <div class="day-header">Fri</div>
+                                    <div class="day-header">Sat</div>
+                                </div>
+                                <div class="month-content" id="monthContent">
+                                    <!-- Month content will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Dialog -->
+    <div class="dialog-overlay" id="dialogOverlay">
+        <div class="dialog" id="editDialog">
+            <div class="dialog-header">
+                <h2>Edit Time Block</h2>
+                <button class="close-btn" id="closeDialog">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="dialog-content">
+                <div class="form-group">
+                    <label for="taskTitle">Task Name</label>
+                    <input type="text" id="taskTitle" placeholder="Enter task name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startTime">Start Time</label>
+                        <input type="time" id="startTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="endTime">End Time</label>
+                        <input type="time" id="endTime">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option value="work">Work</option>
+                        <option value="meeting">Meeting</option>
+                        <option value="personal">Personal</option>
+                        <option value="break">Break</option>
+                        <option value="focus">Focus Time</option>
+                    </select>
+                </div>
+
+                <div class="dialog-actions">
+                    <button class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button class="btn-primary" id="saveBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="calendar.js"></script>
+</body>
+</html> 
